@@ -7,6 +7,9 @@
 % Extra fields this site understands:
 %   selected = {true}   -> also shown on the home page
 %   note     = {...}    -> short note shown after the venue (e.g. "Invited review")
+%   thumbnail = {files/figs/...png}   -> small image shown beside the entry
+%   figures  = {path | caption; path | caption}  -> click-through figure viewer
+%              (captions must not contain ";")
 % Entry types: @article, @inproceedings, @misc / @unpublished (preprints),
 %              @phdthesis, @incollection
 % ---------------------------------------------------------------------------
@@ -19,6 +22,13 @@
   doi      = {10.1017/s0022377826102517},
   eprint   = {2607.29364},
   selected = {true},
+  thumbnail = {files/figs/landau-closure/online-training.png},
+  figures  = {
+    files/figs/landau-closure/online-training.png | Online training: the FNO closure is called inside a differentiable fluid solver at every sub-step, and the loss on the resulting fluid trajectory is backpropagated through the solver.;
+    files/figs/landau-closure/summary.png | One closure across amplitudes: (a) linear-phase damping rates from the fluid+FNO model against kinetic simulations, for training and held-out test amplitudes, and (b–d) electric-field energy in deep linear, threshold and deep nonlinear cases.;
+    files/figs/landau-closure/nonlinear-contours.jpg | Nonlinear Landau damping (A = 0.1): space–time evolution of E, n, u, p and the heat-flux gradient for the kinetic simulation and the fluid+FNO simulation, with their pointwise relative difference.;
+    files/figs/landau-closure/amplitude-grid.png | Electric-field energy for every amplitude in the test grid, kinetic simulation against the single generalised FNO closure, with training and held-out test amplitudes marked.
+  },
 }
 
 @article{Burles2026review,

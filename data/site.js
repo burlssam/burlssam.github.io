@@ -16,7 +16,7 @@ window.SITE = {
     github: "https://github.com/burlssam",
     linkedin: "https://www.linkedin.com/in/samuel-burles-8654171a6",
     ads: "",            // optional: NASA ADS library URL
-    cv: "",             // put a web copy of your CV (no phone number) at files/cv.pdf, then set "files/cv.pdf"
+    cv: "files/cv.pdf", // web copy of the CV with the phone number removed
   },
 
   nav: [

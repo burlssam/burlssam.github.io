@@ -142,18 +142,92 @@
     if (ax) badges.push(`<a href="https://arxiv.org/abs/${esc(ax)}">arXiv</a>`);
     if (f.pdf) badges.push(`<a href="${esc(f.pdf)}">PDF</a>`);
     if (f.code) badges.push(`<a href="${esc(f.code)}">Code</a>`);
+    const figs = parseFigures(f.figures);
+    const thumb = f.thumbnail || (figs[0] && figs[0].src);
+    if (figs.length) {
+      gallery[e.key] = figs;
+      badges.push(`<button data-gallery="${esc(e.key)}" data-index="0">Figures (${figs.length})</button>`);
+    }
     if (!compact && f.abstract) badges.push(`<button data-toggle="${id}-abs">Abstract</button>`);
     if (!compact) badges.push(`<button data-toggle="${id}-bib">BibTeX</button>`);
-    const cleanBib = e.raw.replace(/^\s*(selected|pdf|code)\s*=.*\n?/gim, "");
-    return `<li>
+    const thumbHtml = thumb
+      ? `<button class="pub-thumb" data-gallery="${esc(e.key)}" data-index="0" aria-label="View figures from this paper"><img src="${esc(thumb)}" alt="" loading="lazy"></button>`
+      : "";
+    return `<li class="${thumb ? "has-thumb" : ""}">${thumbHtml}<div class="pub-body">
       <div class="pub-title">${titleHref ? `<a href="${esc(titleHref)}">${title}</a>` : title}</div>
       <div class="pub-authors">${formatAuthors(f.author || "")}</div>
       <div class="pub-venue">${venue(e)}</div>
       <div class="badges">${badges.join("")}</div>
       ${!compact && f.abstract ? `<div class="abstract" id="${id}-abs" hidden>${esc(delatex(f.abstract))}</div>` : ""}
-      ${!compact ? `<pre class="bibtex" id="${id}-bib" hidden>${esc(cleanBib)}</pre>` : ""}
-    </li>`;
+      ${!compact ? `<pre class="bibtex" id="${id}-bib" hidden>${esc(toBibtex(e))}</pre>` : ""}
+    </div></li>`;
   }
+
+  // figures = {path | caption; path | caption}
+  function parseFigures(s) {
+    if (!s) return [];
+    return s.split(";").map((part) => {
+      const [src, ...cap] = part.split("|");
+      return { src: src.trim(), caption: delatex(cap.join("|").trim()) };
+    }).filter((x) => x.src);
+  }
+
+  // BibTeX shown to visitors: standard fields only, none of this site's extras.
+  const siteOnly = new Set(["selected", "pdf", "code", "thumbnail", "figures", "note"]);
+  function toBibtex(e) {
+    const keys = Object.keys(e.fields).filter((k) => !siteOnly.has(k));
+    const w = Math.max(...keys.map((k) => k.length));
+    return `@${e.type}{${e.key},\n${keys.map((k) => `  ${k.padEnd(w)} = {${e.fields[k]}}`).join(",\n")}\n}`;
+  }
+
+  // --- Figure viewer --------------------------------------------------------
+  const gallery = {};
+  let viewer, cur = { key: null, i: 0 };
+  function openViewer(key, i) {
+    if (!viewer) {
+      viewer = document.createElement("dialog");
+      viewer.className = "figviewer";
+      viewer.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure>
+        <div class="figviewer-bar">
+          <button data-step="-1" aria-label="Previous figure">‹</button>
+          <span class="figviewer-count"></span>
+          <button data-step="1" aria-label="Next figure">›</button>
+          <button data-close aria-label="Close">Close</button>
+        </div>`;
+      document.body.append(viewer);
+      viewer.addEventListener("click", (ev) => {
+        if (ev.target === viewer || ev.target.closest("[data-close]")) viewer.close();
+        const s = ev.target.closest("[data-step]");
+        if (s) show(cur.i + +s.dataset.step);
+      });
+      viewer.addEventListener("keydown", (ev) => {
+        if (ev.key === "ArrowRight") show(cur.i + 1);
+        if (ev.key === "ArrowLeft") show(cur.i - 1);
+      });
+    }
+    cur.key = key;
+    show(i);
+    viewer.showModal();
+  }
+  function show(i) {
+    const figs = gallery[cur.key];
+    cur.i = (i + figs.length) % figs.length;
+    const fig = figs[cur.i];
+    const img = viewer.querySelector("img");
+    if (!img.src.endsWith(fig.src)) {
+      img.style.opacity = 0; // hide the previous figure until the new one has loaded
+      img.onload = () => { img.style.opacity = 1; };
+      img.src = fig.src;
+    }
+    img.alt = fig.caption;
+    viewer.querySelector("figcaption").textContent = fig.caption;
+    viewer.querySelector(".figviewer-count").textContent = `${cur.i + 1} / ${figs.length}`;
+    viewer.querySelectorAll("[data-step]").forEach((b) => (b.hidden = figs.length < 2));
+  }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-gallery]");
+    if (b && gallery[b.dataset.gallery]) openViewer(b.dataset.gallery, +b.dataset.index || 0);
+  });
 
   function sortKey(e) {
     const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
