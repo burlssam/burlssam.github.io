@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <meta name="description" content="Samuel Burles: machine-learning closures for plasma fluid models.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <!-- Put a square photo at assets/headshot.jpg; the initials show until then. -->
+      <img class="portrait" src="assets/headshot.jpg" alt="Portrait of Samuel Burles"
+           onerror="this.outerHTML='<div class=&quot;placeholder&quot;>SB</div>'">
+      <div>
+        <div class="kicker"><span data-site="affiliation"></span></div>
+        <h1 data-site="name"></h1>
+        <p class="lede" data-site="role"></p>
+        <div data-links></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <!-- Draft: edit freely. -->
+      <p>
+        I am a PhD candidate at Queen Mary University of London, supervised by
+        <a href="https://ecamporeale.github.io/">Enrico Camporeale</a>, working on
+        machine learning for space plasma physics and space weather.
+      </p>
+      <p>
+        My research is on the closure problem for fluid models of plasma: how to bring
+        kinetic physics, such as Landau damping, into a fluid description that only
+        evolves a few velocity moments. I train Fourier neural operators <em>online</em>,
+        inside a differentiable fluid solver, so that the learned closure is judged on
+        the dynamics it produces rather than only on how well it fits the data. The aim
+        is to combine the speed of fluid models with kinetic accuracy for large-scale
+        plasma simulations.
+      </p>
+      <p>
+        Before my PhD I completed a Master of Physics at the University of Oxford, with a
+        final-year project on why globular clusters stall, supervised by John Magorrian.
+      </p>
+    </section>
+
+    <section>
+      <h2>News</h2>
+      <ul data-news="5"></ul>
+    </section>
+
+    <section>
+      <h2>Selected publications</h2>
+      <ol data-pubs="selected"></ol>
+      <p><a href="publications.html">All publications →</a></p>
+    </section>
+
+    <section>
+      <h2>Awards</h2>
+      <ul data-awards></ul>
+    </section>
+  </main>
+
+  <script src="data/site.js"></script>
+  <script src="data/talks.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/publications.js"></script>
+</body>
+</html>

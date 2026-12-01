@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="kicker">Research</div>
+    <h1>Learning closures for plasma fluid models</h1>
+    <!-- TODO: all text on this page is a draft; edit freely. -->
+    <p class="lede">
+      Kinetic simulations of plasma are expensive; fluid models are cheap but need a
+      closure for the moments they do not evolve. I use machine learning to learn
+      closures that keep the physics a fluid model would otherwise miss.
+    </p>
+
+    <h2>Themes</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Neural-operator closures</h3>
+        <p>Fourier neural operators that predict the heat flux from the history of the
+          fluid state, capturing non-local and non-Markovian kinetic effects such as
+          Landau damping.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Online training</h3>
+        <p>Training through a differentiable fluid solver, so the closure is optimised
+          for stable, accurate rollouts rather than one-step fits.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Physical consistency</h3>
+        <p>Closures that respect the symmetries of the problem and generalise to
+          held-out physical parameters.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Interpretability</h3>
+        <p>Opening up learned closures to compare them with analytic models and to
+          extract compact, symbolic forms.</p>
+      </div>
+    </div>
+
+    <h2>Review</h2>
+    <p>
+      For an overview of the field, see our review
+      <a href="https://doi.org/10.1017/s0022377826102013"><em>The machine learning approach to
+      moment closure relations for plasma</em></a> (Journal of Plasma Physics, 2026).
+    </p>
+  </main>
+
+  <script src="data/site.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>
