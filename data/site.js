@@ -28,6 +28,7 @@ window.SITE = {
 
   // Newest first. Shown on the home page.
   news: [
+    { date: "2026-11", text: "Talk at the MIST Autumn Meeting: “Neural Operator Closures for Electrostatic Plasma”." },
     { date: "2026-08", text: "Attended the MIT PSFC Computational Plasma Science for Fusion Research summer school, Boston." },
     { date: "2026-06", text: "Attended the ASAP Machine Learning in Space summer school at KTH, Stockholm." },
     { date: "2026", text: "Our paper “A neural operator closure for Landau damping in electrostatic plasma” was accepted in the <em>Journal of Plasma Physics</em>." },

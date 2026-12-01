@@ -8,6 +8,14 @@
 // ---------------------------------------------------------------------------
 window.TALKS = [
   {
+    type: "talk",
+    date: "2026-11", // month inferred from when the slides were made (9 Nov 2026)
+    title: "Neural Operator Closures for Electrostatic Plasma",
+    venue: "MIST Autumn Meeting 2026",
+    location: "",
+    links: {},
+  },
+  {
     type: "poster",
     date: "2026-08",
     title: "A Neural Operator Closure for Landau Damping in Electrostatic Plasma",
