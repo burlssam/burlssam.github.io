@@ -273,7 +273,7 @@
 
   const targets = document.querySelectorAll("[data-pubs]");
   if (!targets.length) return;
-  fetch("data/publications.bib")
+  fetch("data/publications.bib", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then((txt) => {
       const entries = parseBib(txt).sort((a, b) => sortKey(b) - sortKey(a));

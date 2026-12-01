@@ -20,6 +20,17 @@ Publications: add `selected = {true}` to an entry to show it on the home page.
 
 Search the files for `TODO` to find placeholders that still need checking.
 
+## Browser caching
+
+GitHub Pages lets browsers keep files for 10 minutes. `publications.bib` is
+always re-checked, so new papers show up at once. If you change a `.js` or
+`.css` file, raise the `?v=` number on its links in the four HTML files
+(e.g. `?v=2` → `?v=3`) so visitors get the new copy straight away:
+
+```bash
+cd ~/Documents/personal-website && sed -i -E 's/\?v=[0-9]+"/?v=3"/g' *.html
+```
+
 ## Preview locally
 
 ```bash
