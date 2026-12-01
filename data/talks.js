@@ -11,8 +11,8 @@ window.TALKS = [
     type: "talk",
     date: "2026-11", // month inferred from when the slides were made (9 Nov 2026)
     title: "Neural Operator Closures for Electrostatic Plasma",
-    venue: "MIST Autumn Meeting 2026",
-    location: "",
+    venue: "MIST Autumn Meeting 2026, Geological Society and Royal Society of Chemistry",
+    location: "Burlington House, London",
     links: {},
   },
   {
